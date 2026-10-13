@@ -1,0 +1,26 @@
+<main class="page">
+  <section class="listings">
+    <p class="eyebrow">Thrift store</p>
+    <h1>Listings</h1>
+
+    @if (loading()) {
+      <p>Loading listings…</p>
+    } @else if (error()) {
+      <p class="error" role="alert">
+        Could not load listings. Check that the backend and MariaDB are running.
+      </p>
+    } @else if (listings().length === 0) {
+      <p>No listings yet.</p>
+    } @else {
+      <ul>
+        @for (listing of listings(); track listing.id) {
+          <li>
+            <span>{{ listing.title }}</span>
+            <strong>{{ listing.price }} €</strong>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>
+<router-outlet />

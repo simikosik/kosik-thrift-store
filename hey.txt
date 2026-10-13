@@ -1,0 +1,6 @@
+phpmyadmin (MariaDB) (listings, prices, images, etc.)
+node.js + express
+firebase (auth)
+
+hello123
+marketplace_app

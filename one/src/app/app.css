@@ -1,0 +1,42 @@
+.page {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 3rem 1.5rem;
+}
+
+.listings {
+  border: 1px solid #e4e4e7;
+  border-radius: 1rem;
+  padding: 2rem;
+}
+
+.eyebrow {
+  color: #71717a;
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  align-items: center;
+  border-top: 1px solid #e4e4e7;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.error {
+  color: #b91c1c;
+}
