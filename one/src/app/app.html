@@ -1,26 +1,25 @@
 <main class="page">
-  <section class="listings">
-    <p class="eyebrow">Thrift store</p>
-    <h1>Listings</h1>
+  <header class="header">
+    <h1>Thrift</h1>
+    <label>
+      Search
+      <input type="search" placeholder="Search products" />
+    </label>
+  </header>
 
-    @if (loading()) {
-      <p>Loading listings…</p>
-    } @else if (error()) {
-      <p class="error" role="alert">
-        Could not load listings. Check that the backend and MariaDB are running.
-      </p>
-    } @else if (listings().length === 0) {
-      <p>No listings yet.</p>
-    } @else {
-      <ul>
-        @for (listing of listings(); track listing.id) {
-          <li>
-            <span>{{ listing.title }}</span>
-            <strong>{{ listing.price }} €</strong>
-          </li>
-        }
-      </ul>
+  <section class="products" aria-label="Products">
+    @for (product of products; track product.id) {
+      <article class="product">
+        <div class="product-image" role="img" [attr.aria-label]="product.title + ' image placeholder'">
+          img
+        </div>
+        <p>{{ product.title }}</p>
+      </article>
     }
   </section>
+
+  <footer class="footer">
+    <span>Thrift</span>
+  </footer>
 </main>
 <router-outlet />
