@@ -1,0 +1,33 @@
+
+<main class="product-detail">
+  <button type="button" (click)="goBack()">Back</button>
+
+  @if (product(); as item) {
+    <section class="product-content">
+      <div
+        class="product-image"
+        role="img"
+        [attr.aria-label]="item.title + ' image placeholder'"
+      >
+        img
+      </div>
+
+      <div class="product-information">
+        <h1>{{ item.title }}</h1>
+
+        <p>Price: €{{ item.price.toFixed(2) }}</p>
+        <p>Condition: {{ item.condition }}</p>
+        <p>Seller: {{ item.seller }}</p>
+
+        <h2>Description</h2>
+        <p>{{ item.description }}</p>
+
+        <button type="button">Buy now</button>
+      </div>
+    </section>
+  } @else {
+    <h1>Product not found</h1>
+    <p>This product does not exist.</p>
+    <a routerLink="/">Return to home</a>
+  }
+</main>

@@ -1,25 +1,2 @@
-<main class="page">
-  <header class="header">
-    <h1>Thrift</h1>
-    <label>
-      Search
-      <input type="search" placeholder="Search products" />
-    </label>
-  </header>
 
-  <section class="products" aria-label="Products">
-    @for (product of products; track product.id) {
-      <article class="product">
-        <div class="product-image" role="img" [attr.aria-label]="product.title + ' image placeholder'">
-          img
-        </div>
-        <p>{{ product.title }}</p>
-      </article>
-    }
-  </section>
-
-  <footer class="footer">
-    <span>Thrift</span>
-  </footer>
-</main>
 <router-outlet />
