@@ -1,11 +1,7 @@
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-
-interface Product {
-  id: number;
-  title: string;
-}
+import { ProductService } from '../services/product';
 
 @Component({
   selector: 'app-home',
@@ -14,11 +10,7 @@ interface Product {
   styleUrl: './home.css',
 })
 export class Home {
-  protected readonly products: Product[] = Array.from(
-    { length: 8 },
-    (_, index) => ({
-      id: index + 1,
-      title: `Product ${index + 1}`,
-    })
-  );
+  private readonly productService = inject(ProductService);
+
+  protected readonly products = this.productService.getProducts();
 }

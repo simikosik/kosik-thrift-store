@@ -1,34 +1,26 @@
-
 <main class="page">
-  <header class="header">
-    <h1>Thrift</h1>
+    <header class="header">
+        <h1>Thrift</h1>
 
-    <label>
-      Search
-      <input type="search" placeholder="Search products" />
-    </label>
-  </header>
+        <label>
+            Search
+            <input type="search" placeholder="Search products" />
+        </label>
+    </header>
 
-  <section class="products" aria-label="Products">
-    @for (product of products; track product.id) {
-      <a
-        class="product"
-        [routerLink]="['/product', product.id]"
-      >
-        <div
-          class="product-image"
-          role="img"
-          [attr.aria-label]="product.title + ' image placeholder'"
-        >
-          img
-        </div>
+    <section class="products" aria-label="Products">
+        @for (product of products; track product.id) {
+        <a class="product" [routerLink]="['/product', product.id]">
+            <div class="product-image" role="img" [attr.aria-label]="product.title + ' image placeholder'">
+                img
+            </div>
 
-        <p>{{ product.title }}</p>
-      </a>
-    }
-  </section>
+            <p>{{ product.title }}</p>
+        </a>
+        }
+    </section>
 
-  <footer class="footer">
-    <span>Thrift</span>
-  </footer>
+    <footer class="footer">
+        <span>Thrift</span>
+    </footer>
 </main>
