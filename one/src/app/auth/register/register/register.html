@@ -1,0 +1,53 @@
+
+<main class="auth-page">
+    <section class="auth-container">
+
+        <h1>Create an account</h1>
+        <p>Join Thrift and start exploring.</p>
+
+        <form (ngSubmit)="register()">
+
+            <label for="email">Email address</label>
+            <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+                [ngModel]="email()"
+                (ngModelChange)="email.set($event)"
+            />
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="At least 6 characters"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                [ngModel]="password()"
+                (ngModelChange)="password.set($event)"
+            />
+
+            @if (errorMessage()) {
+                <p class="error" role="alert">
+                    {{ errorMessage() }}
+                </p>
+            }
+
+            <button type="submit" [disabled]="loading()">
+                {{ loading() ? 'Creating account...' : 'Register' }}
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a routerLink="/login">Login</a>
+        </p>
+
+    </section>
+</main>
